@@ -556,6 +556,7 @@ function fallbackHtml(result) {
   <p>${result.emptyTopic ? `We have a topic called <strong dir="auto">${esc(result.emptyTopic.label)}</strong>, but nothing has been cataloged for it yet.` : `Nothing in the catalog matches <strong dir="auto">“${esc(result.query)}”</strong> closely enough to show. We would rather show nothing than a loose guess.`}</p>
   <p class="mute" style="margin:0">Try a shorter search, a different spelling, or start from a topic or question below.</p></div>`;
 }
+const HADITH_NOTE = '<p class="draftbar" role="note">Many hadith need a scholar’s explanation to be understood well. Please seek scholarly guidance on their meaning.</p>';
 function controlsHtml(st, result) {
   const seg = `<div class="seg" role="group" aria-label="Which results come first"><button data-order="beginner" aria-pressed="${result.order === 'beginner'}">I’m new: simpler first</button><button data-order="deeper" aria-pressed="${result.order === 'deeper'}">Show deeper material first</button></div>`;
   const CT = engine.config.categories, cc = result.counts.cats || {};
@@ -669,6 +670,7 @@ function resultsHtml(st, pre) {
     announceText = browsing ? `${pl(n, 'page')}.` : `${pl(n, 'result')}, grouped by kind, starting with the kind that has the best match.`;
     return out + overviewHtml(result) + (browsing ? '' : externalHtml());
   }
+  if (st.cat === 'hadith') out += HADITH_NOTE;
   let shown = 0; const take = (l) => { const o = l.slice(0, Math.max(0, ui.limit - shown)); shown += o.length; return o; };
   const ee = take(result.exact), rr = take(result.related), total = result.exact.length + result.related.length;
   const list = (es) => resultRows(es);
